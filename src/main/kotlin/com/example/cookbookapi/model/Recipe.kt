@@ -18,9 +18,9 @@ class Recipe(
 
     var title: String,
     var type: String,
-    val ingredients: String,
+    var ingredients: String,
     var instructions: String,
-    val createdAt: LocalDateTime = LocalDateTime.now(),
+    var createdAt: LocalDateTime = LocalDateTime.now(),
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_author")
