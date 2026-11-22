@@ -16,11 +16,16 @@ import java.time.OffsetDateTime
 class ApiExceptionHandler : ResponseEntityExceptionHandler() {
 
     @ExceptionHandler(NotFoundException::class)
-    fun handleNotFound(ex: NotFoundException): ProblemDetail {
-        return ProblemDetail.forStatusAndDetail(
-            HttpStatus.NOT_FOUND,
+    fun handleNotFound(
+        ex: NotFoundException,
+        request: WebRequest
+    ): ResponseEntity<Any>? {
+        val status = HttpStatus.NOT_FOUND
+        val problem = ProblemDetail.forStatusAndDetail(
+            status,
             ex.message ?: "Not found"
         )
+        return handleExceptionInternal(ex, problem, HttpHeaders(), status, request)
     }
 
     override fun handleMethodArgumentNotValid(
