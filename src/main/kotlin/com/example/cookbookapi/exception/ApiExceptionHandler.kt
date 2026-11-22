@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler
 import org.springframework.web.bind.annotation.RestControllerAdvice
 import org.springframework.web.context.request.WebRequest
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler
+import java.time.OffsetDateTime
 
 @RestControllerAdvice
 class ApiExceptionHandler : ResponseEntityExceptionHandler() {
@@ -40,5 +41,27 @@ class ApiExceptionHandler : ResponseEntityExceptionHandler() {
             )
         }
         return handleExceptionInternal(ex, problem, headers, status, request)
+    }
+
+    override fun handleExceptionInternal(
+        ex: Exception,
+        body: Any?,
+        headers: HttpHeaders,
+        statusCode: HttpStatusCode,
+        request: WebRequest
+    ): ResponseEntity<Any>? {
+        val response = super.handleExceptionInternal(ex, body, headers, statusCode, request)
+
+        if (response != null) {
+            val responseBody = response.body
+
+            if (responseBody is ProblemDetail) {
+                responseBody.setProperty(
+                    "timestamp", OffsetDateTime.now()
+                )
+            }
+        }
+
+        return response
     }
 }
