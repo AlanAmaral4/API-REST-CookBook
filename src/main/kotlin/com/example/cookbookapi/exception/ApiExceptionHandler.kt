@@ -1,5 +1,6 @@
 package com.example.cookbookapi.exception
 
+import org.springframework.dao.DataIntegrityViolationException
 import org.springframework.http.HttpHeaders
 import org.springframework.http.HttpStatus
 import org.springframework.http.HttpStatusCode
@@ -24,6 +25,19 @@ class ApiExceptionHandler : ResponseEntityExceptionHandler() {
         val problem = ProblemDetail.forStatusAndDetail(
             status,
             ex.message ?: "Not found"
+        )
+        return handleExceptionInternal(ex, problem, HttpHeaders(), status, request)
+    }
+
+    @ExceptionHandler(DataIntegrityViolationException::class)
+    fun handleConflict(
+        ex: DataIntegrityViolationException,
+        request: WebRequest
+    ): ResponseEntity<Any>? {
+        val status = HttpStatus.CONFLICT
+        val problem = ProblemDetail.forStatusAndDetail(
+            status,
+            "The operation conflicts with existing data"
         )
         return handleExceptionInternal(ex, problem, HttpHeaders(), status, request)
     }
