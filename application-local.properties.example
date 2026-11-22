@@ -1,1 +1,2 @@
 spring.datasource.password=troque
+jwt.secret=generate-with-openssl-rand-base64-48
