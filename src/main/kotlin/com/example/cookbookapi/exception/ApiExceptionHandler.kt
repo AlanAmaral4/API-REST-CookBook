@@ -28,7 +28,13 @@ class ApiExceptionHandler : ResponseEntityExceptionHandler() {
             status,
             ex.message ?: "Not found"
         )
-        return handleExceptionInternal(ex, problem, HttpHeaders(), status, request)
+        return handleExceptionInternal(
+            ex,
+            problem,
+            HttpHeaders(),
+            status,
+            request
+        )
     }
 
     @ExceptionHandler(DataIntegrityViolationException::class)
@@ -41,7 +47,13 @@ class ApiExceptionHandler : ResponseEntityExceptionHandler() {
             status,
             "The operation conflicts with existing data"
         )
-        return handleExceptionInternal(ex, problem, HttpHeaders(), status, request)
+        return handleExceptionInternal(
+            ex,
+            problem,
+            HttpHeaders(),
+            status,
+            request
+        )
     }
 
     @ExceptionHandler(AuthenticationException::class)
@@ -54,7 +66,13 @@ class ApiExceptionHandler : ResponseEntityExceptionHandler() {
             status,
             "Invalid e-mail or password"
         )
-        return handleExceptionInternal(ex, problem, HttpHeaders(), status, request)
+        return handleExceptionInternal(
+            ex,
+            problem,
+            HttpHeaders(),
+            status,
+            request
+        )
     }
 
     override fun handleMethodArgumentNotValid(
@@ -74,7 +92,13 @@ class ApiExceptionHandler : ResponseEntityExceptionHandler() {
                 }
             )
         }
-        return handleExceptionInternal(ex, problem, headers, status, request)
+        return handleExceptionInternal(
+            ex,
+            problem,
+            headers,
+            status,
+            request
+        )
     }
 
     override fun handleHttpMessageNotReadable(
@@ -87,7 +111,13 @@ class ApiExceptionHandler : ResponseEntityExceptionHandler() {
             status,
             "Malformed JSON or missing required field"
         )
-        return handleExceptionInternal(ex, problem, headers, status, request)
+        return handleExceptionInternal(
+            ex,
+            problem,
+            headers,
+            status,
+            request
+        )
     }
 
     override fun handleExceptionInternal(
@@ -97,7 +127,13 @@ class ApiExceptionHandler : ResponseEntityExceptionHandler() {
         statusCode: HttpStatusCode,
         request: WebRequest
     ): ResponseEntity<Any>? {
-        val response = super.handleExceptionInternal(ex, body, headers, statusCode, request)
+        val response = super.handleExceptionInternal(
+            ex,
+            body,
+            headers,
+            statusCode,
+            request
+        )
 
         if (response != null) {
             val responseBody = response.body
