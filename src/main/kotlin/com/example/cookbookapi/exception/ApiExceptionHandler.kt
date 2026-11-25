@@ -7,6 +7,7 @@ import org.springframework.http.HttpStatusCode
 import org.springframework.http.ProblemDetail
 import org.springframework.http.ResponseEntity
 import org.springframework.http.converter.HttpMessageNotReadableException
+import org.springframework.security.core.AuthenticationException
 import org.springframework.web.bind.MethodArgumentNotValidException
 import org.springframework.web.bind.annotation.ExceptionHandler
 import org.springframework.web.bind.annotation.RestControllerAdvice
@@ -39,6 +40,19 @@ class ApiExceptionHandler : ResponseEntityExceptionHandler() {
         val problem = ProblemDetail.forStatusAndDetail(
             status,
             "The operation conflicts with existing data"
+        )
+        return handleExceptionInternal(ex, problem, HttpHeaders(), status, request)
+    }
+
+    @ExceptionHandler(AuthenticationException::class)
+    fun handleBadCredentials(
+        ex: AuthenticationException,
+        request: WebRequest
+    ): ResponseEntity<Any>? {
+        val status = HttpStatus.UNAUTHORIZED
+        val problem = ProblemDetail.forStatusAndDetail(
+            status,
+            "Invalid e-mail or password"
         )
         return handleExceptionInternal(ex, problem, HttpHeaders(), status, request)
     }
