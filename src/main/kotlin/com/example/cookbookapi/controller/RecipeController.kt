@@ -7,6 +7,8 @@ import com.example.cookbookapi.service.RecipeService
 import jakarta.validation.Valid
 import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
+import org.springframework.security.core.annotation.AuthenticationPrincipal
+import org.springframework.security.core.userdetails.UserDetails
 import org.springframework.web.bind.annotation.DeleteMapping
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PathVariable
@@ -39,12 +41,14 @@ class RecipeController(
 
     @PostMapping
     fun create(
+        @AuthenticationPrincipal
+        principal: UserDetails,
         @RequestBody
         @Valid
         request: CreateRecipeRequest,
         uriBuilder: UriComponentsBuilder
     ): ResponseEntity<RecipeResponse> {
-        val created = recipeService.create(request)
+        val created = recipeService.create(request, principal.username)
         val location = uriBuilder.path("/recipes/{id}").buildAndExpand(created.id).toUri()
         return ResponseEntity.created(location).body(created)
     }

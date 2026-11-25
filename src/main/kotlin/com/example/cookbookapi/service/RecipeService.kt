@@ -38,9 +38,10 @@ class RecipeService(
 
     @Transactional
     fun create(
-        request: CreateRecipeRequest
+        request: CreateRecipeRequest,
+        authorEmail: String
     ): RecipeResponse {
-        val author = userRepository.findByEmail("dev@example.com")
+        val author = userRepository.findByEmail(authorEmail)
             ?: error("Author not found")
 
         val recipe = recipeRepository.save(request.toEntity(author))
