@@ -7,6 +7,7 @@ import com.example.cookbookapi.service.RecipeService
 import jakarta.validation.Valid
 import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
+import org.springframework.security.access.prepost.PreAuthorize
 import org.springframework.security.core.annotation.AuthenticationPrincipal
 import org.springframework.security.core.userdetails.UserDetails
 import org.springframework.web.bind.annotation.DeleteMapping
@@ -53,6 +54,7 @@ class RecipeController(
         return ResponseEntity.created(location).body(created)
     }
 
+    @PreAuthorize("hasRole('ADMIN') or @recipeSecurity.isAuthor(#id, authentication)")
     @PutMapping("/{id}")
     fun update(
         @PathVariable("id")
@@ -65,6 +67,7 @@ class RecipeController(
         return updated
     }
 
+    @PreAuthorize("hasRole('ADMIN') or @recipeSecurity.isAuthor(#id, authentication)")
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     fun delete(

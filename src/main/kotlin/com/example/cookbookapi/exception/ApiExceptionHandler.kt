@@ -7,6 +7,7 @@ import org.springframework.http.HttpStatusCode
 import org.springframework.http.ProblemDetail
 import org.springframework.http.ResponseEntity
 import org.springframework.http.converter.HttpMessageNotReadableException
+import org.springframework.security.access.AccessDeniedException
 import org.springframework.security.core.AuthenticationException
 import org.springframework.web.bind.MethodArgumentNotValidException
 import org.springframework.web.bind.annotation.ExceptionHandler
@@ -71,6 +72,25 @@ class ApiExceptionHandler : ResponseEntityExceptionHandler() {
             problem,
             HttpHeaders(),
             status,
+            request
+        )
+    }
+
+    @ExceptionHandler(AccessDeniedException::class)
+    fun handleAccessDenied(
+        ex: AccessDeniedException,
+        request: WebRequest
+    ): ResponseEntity<Any>? {
+        val status = HttpStatus.FORBIDDEN
+        val problem = ProblemDetail.forStatusAndDetail(
+            status,
+            "You do not have permission to modify this recipe"
+        )
+        return handleExceptionInternal(
+            ex = ex,
+            body = problem,
+            headers = HttpHeaders(),
+            statusCode = status,
             request
         )
     }
