@@ -38,6 +38,25 @@ class ApiExceptionHandler : ResponseEntityExceptionHandler() {
         )
     }
 
+    @ExceptionHandler(ForbiddenException::class)
+    fun handleForbidden(
+        ex: ForbiddenException,
+        request: WebRequest
+    ): ResponseEntity<Any>? {
+        val status = HttpStatus.FORBIDDEN
+        val problem = ProblemDetail.forStatusAndDetail(
+            status,
+            ex.message ?: "Forbidden"
+        )
+        return handleExceptionInternal(
+            ex,
+            problem,
+            HttpHeaders(),
+            status,
+            request
+        )
+    }
+
     @ExceptionHandler(DataIntegrityViolationException::class)
     fun handleConflict(
         ex: DataIntegrityViolationException,

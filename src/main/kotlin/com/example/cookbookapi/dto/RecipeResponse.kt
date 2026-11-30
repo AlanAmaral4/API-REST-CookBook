@@ -12,9 +12,13 @@ data class RecipeResponse(
     val createdAt: LocalDateTime,
     val authorId: Long,
     val authorName: String,
+    val averageRating: Double?,
+    val ratingCount: Int,
 )
 
 fun Recipe.toResponse(): RecipeResponse {
+    val ratingValues = ratings.map { it.rating }
+
     val recipeResponse = RecipeResponse(
         id = requireNotNull(id),
         title = this.title,
@@ -24,6 +28,8 @@ fun Recipe.toResponse(): RecipeResponse {
         createdAt = this.createdAt,
         authorId = requireNotNull(author.id),
         authorName = author.name,
+        averageRating = if (ratingValues.isEmpty()) null else ratingValues.average(),
+        ratingCount = ratingValues.size,
     )
     return recipeResponse
 }

@@ -7,6 +7,7 @@ import jakarta.persistence.GenerationType
 import jakarta.persistence.Id
 import jakarta.persistence.JoinColumn
 import jakarta.persistence.ManyToOne
+import jakarta.persistence.OneToMany
 import java.time.LocalDateTime
 
 
@@ -25,4 +26,7 @@ class Recipe(
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_author")
     var author: User,
+
+    @OneToMany(mappedBy = "recipe")
+    val ratings: MutableList<RecipeRating> = mutableListOf(),
 )
