@@ -41,6 +41,7 @@ class SecurityConfig(
             .authorizeHttpRequests { auth ->
                 auth.requestMatchers("/error").permitAll()
                 auth.requestMatchers(HttpMethod.POST, "/login").permitAll()
+                auth.requestMatchers(HttpMethod.GET, "/recipes/favorites").authenticated()
                 auth.requestMatchers(HttpMethod.GET, "/recipes/**").permitAll()
                 auth.anyRequest().authenticated()
             }
